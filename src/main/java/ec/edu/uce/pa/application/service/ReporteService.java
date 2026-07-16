@@ -26,10 +26,10 @@ public class ReporteService {
 
     public void actualizarReporte(Reporte reporte, Integer id) {
         Reporte reporteBase = this.buscarPorId(id);
-        reporteBase.setDescripcion(reporteBase.getDescripcion());
-        reporteBase.setFecha(reporteBase.getFecha());
-        reporteBase.setTitulo(reporteBase.getTitulo());
-        reporteBase.setTipo(reporteBase.getTipo());
+        reporteBase.setDescripcion(reporte.getDescripcion());
+        reporteBase.setFecha(reporte.getFecha());
+        reporteBase.setTitulo(reporte.getTitulo());
+        reporteBase.setTipo(reporte.getTipo());
         //No hace falta realizar explícitamente un update
     }
 

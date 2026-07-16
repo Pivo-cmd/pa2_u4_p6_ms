@@ -1,15 +1,56 @@
 package ec.edu.uce.pa.web.resource;
 
+import java.util.List;
+
 import ec.edu.uce.pa.application.service.ReporteService;
 import ec.edu.uce.pa.domain.model.Reporte;
 import jakarta.inject.Inject;
+import jakarta.ws.rs.DELETE;
+import jakarta.ws.rs.GET;
+import jakarta.ws.rs.POST;
+import jakarta.ws.rs.PUT;
 import jakarta.ws.rs.Path;
+import jakarta.ws.rs.PathParam;
 
 @Path("/reportes")
 public class ReporteResource {
     @Inject
     private ReporteService reporteService;
-    public Reporte buscarPorId(Integer id) {
+    //http://localhost:8080 -> ruta que esta escuchando 
+    
+    
+    //http://localhost:8080/reportes/porId/1
+    @Path("/porId/{id}")
+    @GET
+    public Reporte buscarPorId(@PathParam("id") Integer id) {
         return this.reporteService.buscarPorId(id);
+    }
+    
+    //http://localhost:8080/reportes/todos
+    @Path("/todos")
+    @GET
+    public List<Reporte> buscarTodos() {
+        return this.reporteService.buscarTodos();
+    }
+    
+    //http://localhost:8080/reportes/guardar
+    @Path("/guardar")
+    @POST
+    public void guardar(Reporte reporte) {
+        this.reporteService.agregarReporte(reporte);
+    }
+
+    //http://localhost:8080/reportes/actualizar/1
+    @Path("/actualizar/{id}")
+    @PUT
+    public void actualizar(Reporte reporte,@PathParam("id") Integer id) {
+        this.reporteService.actualizarReporte(reporte, id);
+    }
+    
+    //http://localhost:8080/reportes/eliminar/1
+    @Path("/eliminar/{id}")
+    @DELETE
+    public void eliminar(@PathParam("id") Integer id) {
+        this.reporteService.eliminarReportePorId(id);
     }
 }
