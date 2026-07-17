@@ -1,6 +1,5 @@
 package ec.edu.uce.pa.domain.model;
 
-import java.time.LocalDate;
 
 import io.quarkus.hibernate.orm.panache.PanacheEntityBase;
 import jakarta.persistence.Column;
@@ -12,12 +11,12 @@ import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "pelicula")
+@Table(name = "pelicula_r")
 public class Pelicula extends PanacheEntityBase {
 
     @Id
-    @SequenceGenerator(name = "seq_pelicula_gen", sequenceName = "seq_pelicula", allocationSize = 1)
-    @GeneratedValue(generator = "seq_pelicula_gen", strategy = GenerationType.SEQUENCE)
+    @SequenceGenerator(name = "seq_pelicula_gen2", sequenceName = "seq_pelicula2", allocationSize = 1)
+    @GeneratedValue(generator = "seq_pelicula_gen2", strategy = GenerationType.SEQUENCE)
     @Column(name = "pel_id")
     private Integer id;
 
